@@ -3,6 +3,17 @@
 @plugin '@tailwindcss/forms';
 
 /*
+  Tailwind 4.3 changed the default sans stack to start with `-apple-system`,
+  `Segoe UI`, `Roboto` etc. Pin the previous stack so the site keeps rendering
+  with the system UI font as before.
+*/
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.
@@ -10,6 +21,21 @@
   If we ever want to remove these styles, we need to add an explicit border
   color utility to any element that depends on these defaults.
 */
+/*
+  Preflight in 4.3 dropped the `min-height: 1lh` on the date/time value and
+  added `line-height: 1` to the picker indicator. The date and time inputs in
+  UnitSinceForm are affected in WebKit, so restore the 4.1 behaviour.
+*/
+@layer base {
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+  }
+
+  ::-webkit-calendar-picker-indicator {
+    line-height: revert-layer;
+  }
+}
+
 @layer base {
   *,
   ::after,
