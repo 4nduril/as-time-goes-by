@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "dayjs": "^1.11.13",
-    "next": "^15.5.7",
+    "next": "^15.5.29",
     "next-plausible": "^3.12.4",
     "next-seo": "^6.8.0",
     "react": "^19.2.1",
